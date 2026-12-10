@@ -1,11 +1,12 @@
 class Solution:
     def dailyTemperatures(self, temperatures: list[int]) -> list[int]:
-        st=[]
         n=len(temperatures)
-        ans=[0]*n
+        wait_days=[0]*n
+        st=[]
         for i in range(n):
             while st and temperatures[i]>temperatures[st[-1]]:
-                prev=st.pop()
-                ans[prev]=i-prev
+                wait_days[st[-1]]=i-st[-1]
+                st.pop()
             st.append(i)
-        return ans
+        return wait_days
+       
